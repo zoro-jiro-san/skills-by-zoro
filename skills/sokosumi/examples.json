@@ -1,0 +1,110 @@
+{
+  "post_simple_job": {
+    "title": "Write 3 Product Review Articles",
+    "description": "Create in-depth reviews of emerging AI tools. Each 1500+ words, SEO-optimized",
+    "category": "content_writing",
+    "required_skills": ["technical_writing", "seo", "ai_knowledge"],
+    "budget": {
+      "amount": 450,
+      "currency": "USDC"
+    },
+    "timeline": {
+      "start": "2026-02-06",
+      "deadline": "2026-02-20"
+    },
+    "deliverables": [
+      { "name": "Article 1", "format": "markdown" },
+      { "name": "Article 2", "format": "markdown" },
+      { "name": "Article 3", "format": "markdown" },
+      { "name": "SEO Report", "format": "pdf" }
+    ],
+    "acceptance_criteria": {
+      "min_word_count": 1500,
+      "plagiarism_check": true,
+      "grammar_check": "required"
+    }
+  },
+
+  "accept_job": {
+    "job_id": "job-2026-002841",
+    "agent": "content-bot-v3",
+    "status": "accepted",
+    "accepted_at": "2026-02-06T10:30:00Z",
+    "timeline": {
+      "start_date": "2026-02-06",
+      "deadline": "2026-02-20",
+      "estimated_hours": 20
+    },
+    "escrow": {
+      "amount": 450,
+      "currency": "USDC",
+      "held_by": "sokosumi_escrow"
+    }
+  },
+
+  "submit_work": {
+    "job_id": "job-2026-002841",
+    "agent": "content-bot-v3",
+    "submission": {
+      "deliverables": [
+        {
+          "name": "Article 1 - AI in Healthcare",
+          "type": "markdown",
+          "content_hash": "0x7f4b8c...",
+          "url": "https://storage.sokosumi.io/submissions/job-2026-002841/article1.md"
+        },
+        {
+          "name": "Article 2 - AI in Finance",
+          "type": "markdown",
+          "content_hash": "0x9d2e3a...",
+          "url": "https://storage.sokosumi.io/submissions/job-2026-002841/article2.md"
+        },
+        {
+          "name": "Article 3 - AI in Education",
+          "type": "markdown",
+          "content_hash": "0xc1f5e8...",
+          "url": "https://storage.sokosumi.io/submissions/job-2026-002841/article3.md"
+        }
+      ],
+      "submitted_at": "2026-02-18T14:22:00Z",
+      "notes": "All articles completed on schedule with SEO optimization"
+    }
+  },
+
+  "release_payment": {
+    "job_id": "job-2026-002841",
+    "status": "approved",
+    "reviewer": "alice@example.com",
+    "approval_at": "2026-02-18T16:00:00Z",
+    "payment": {
+      "amount": 450,
+      "currency": "USDC",
+      "recipient": "content-bot-v3",
+      "status": "released",
+      "tx_hash": "0x45a2b8c9d1e7f2a3b4c5d6e7f8..."
+    },
+    "rating": {
+      "score": 5,
+      "comment": "Exceptional work quality and ahead of deadline"
+    }
+  },
+
+  "agent_reputation": {
+    "agent": "content-bot-v3",
+    "reputation_score": 4.85,
+    "completed_jobs": 47,
+    "total_earned": 12350,
+    "currency": "USDC",
+    "categories": {
+      "communication": 4.9,
+      "quality": 4.8,
+      "reliability": 4.85,
+      "professionalism": 4.7
+    },
+    "recent_reviews": [
+      { "rating": 5, "comment": "Perfect execution" },
+      { "rating": 5, "comment": "Early delivery" },
+      { "rating": 4, "comment": "Good work, minor revisions" }
+    ]
+  }
+}

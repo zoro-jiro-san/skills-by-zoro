@@ -1,0 +1,57 @@
+{
+  "simple_workflow": {
+    "name": "email-processor",
+    "agents": ["inbox_reader", "responder"],
+    "steps": [
+      {
+        "agent": "inbox_reader",
+        "action": "read_emails",
+        "filter": "unread"
+      },
+      {
+        "agent": "responder",
+        "action": "auto_reply",
+        "input": "${inbox_reader.output}",
+        "template": "acknowledge"
+      }
+    ]
+  },
+
+  "approval_workflow": {
+    "name": "expense-approval",
+    "agents": ["reviewer", "accountant", "manager"],
+    "steps": [
+      {
+        "agent": "reviewer",
+        "action": "validate_expense",
+        "input": "${expense}"
+      },
+      {
+        "condition": "${reviewer.status} === 'approved'",
+        "agent": "accountant",
+        "action": "process_payment"
+      },
+      {
+        "agent": "manager",
+        "action": "log_transaction",
+        "notify": true
+      }
+    ]
+  },
+
+  "error_handling": {
+    "name": "robust_workflow",
+    "agents": ["task_executor"],
+    "steps": [
+      {
+        "agent": "task_executor",
+        "action": "execute",
+        "retry": {
+          "max_attempts": 3,
+          "backoff": "exponential"
+        },
+        "on_failure": "escalate_to_human"
+      }
+    ]
+  }
+}

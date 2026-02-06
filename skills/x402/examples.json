@@ -1,0 +1,142 @@
+{
+  "simple_endpoint": {
+    "method": "GET",
+    "path": "/api/weather",
+    "x402_config": {
+      "price": 0.001,
+      "currency": "USDC",
+      "payment_address": "0xWeatherService"
+    },
+    "request": {
+      "headers": {
+        "Accept": "application/json"
+      }
+    },
+    "response_on_402": {
+      "status": 402,
+      "headers": {
+        "Accept-Payment": "x402",
+        "Payment-Request": {
+          "price": 0.001,
+          "currency": "USDC",
+          "merchant": "0xWeatherService"
+        }
+      }
+    },
+    "response_on_payment": {
+      "status": 200,
+      "headers": {
+        "Payment-Verified": "true",
+        "Payment-Receipt": "0xreceipt123..."
+      },
+      "body": {
+        "temperature": 22,
+        "conditions": "sunny",
+        "location": "San Francisco"
+      }
+    }
+  },
+
+  "data_monetization": {
+    "endpoint": "/api/market-data",
+    "pricing_tiers": [
+      {
+        "tier": "free",
+        "price": 0,
+        "rate_limit": 10,
+        "period": "day",
+        "access": ["basic_metrics"]
+      },
+      {
+        "tier": "standard",
+        "price": 0.01,
+        "rate_limit": 1000,
+        "period": "day",
+        "access": ["basic_metrics", "technical_analysis"]
+      },
+      {
+        "tier": "premium",
+        "price": 0.1,
+        "rate_limit": null,
+        "access": ["all_data", "real_time", "api_key"]
+      }
+    ],
+    "payment_routing": {
+      "merchant": "0xMarketDataPlatform",
+      "revenue_share": {
+        "data_provider": "70%",
+        "platform": "30%"
+      }
+    }
+  },
+
+  "client_request": {
+    "url": "https://api.example.com/api/weather?city=NYC",
+    "headers": {
+      "Authorization": "Bearer x402",
+      "Payment-Request-Accept": "x402"
+    },
+    "payment_details": {
+      "wallet": "0xClientWallet",
+      "price": 0.001,
+      "auto_pay": true,
+      "timeout_ms": 5000
+    }
+  },
+
+  "payment_receipt": {
+    "status": "verified",
+    "transaction_hash": "0x45a2b8c9d1e7f2a3b4c5d6e7f8a9b0c1d2e3f4a",
+    "block_number": 18526234,
+    "amount": 0.001,
+    "currency": "USDC",
+    "merchant": "0xWeatherService",
+    "client": "0xClientWallet",
+    "timestamp": "2026-02-06T14:30:45Z",
+    "confirmation": "settled"
+  },
+
+  "compute_resource_payment": {
+    "service": "GPU_INFERENCE",
+    "endpoint": "/api/inference",
+    "pricing": {
+      "base_price": 0.05,
+      "unit": "per_inference",
+      "variable_pricing": {
+        "model_size": {
+          "small": 0.01,
+          "medium": 0.05,
+          "large": 0.15
+        },
+        "priority": {
+          "standard": 1.0,
+          "high": 1.5,
+          "urgent": 2.0
+        }
+      }
+    },
+    "request": {
+      "model": "large",
+      "priority": "high",
+      "input": "image_base64_data...",
+      "estimated_price": 0.225
+    }
+  },
+
+  "payment_gateway_config": {
+    "provider": "x402",
+    "settlement_network": "ethereum",
+    "settlement_token": "USDC",
+    "settlement_interval": "hourly",
+    "minimum_settlement": 1.0,
+    "webhook": {
+      "url": "https://api.example.com/webhooks/payments",
+      "events": ["payment.verified", "settlement.complete"]
+    },
+    "fallback_payment": {
+      "enabled": true,
+      "method": "stripe",
+      "threshold": "< 0.01 USDC"
+    }
+  }
+}

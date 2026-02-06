@@ -1,0 +1,77 @@
+{
+  "budget_allocation": {
+    "proposal_id": "prop-budget-2026-q1",
+    "title": "Q1 2026 Budget Allocation",
+    "description": "Allocate funds across research, ops, and marketing",
+    "proposer": "finance.agent",
+    "voting_period_days": 7,
+    "quorum_percentage": 51,
+    "approval_threshold": 66,
+    "actions": [
+      {
+        "type": "fund_transfer",
+        "recipient": "research_fund",
+        "amount": 5000,
+        "currency": "USDC"
+      },
+      {
+        "type": "fund_transfer",
+        "recipient": "operations_fund",
+        "amount": 3000,
+        "currency": "USDC"
+      },
+      {
+        "type": "fund_transfer",
+        "recipient": "marketing_fund",
+        "amount": 2000,
+        "currency": "USDC"
+      }
+    ]
+  },
+
+  "dispute_resolution": {
+    "proposal_id": "prop-dispute-contract-123",
+    "title": "Dispute: Contract Interpretation",
+    "description": "Resolve disagreement over contract terms between agents",
+    "dispute_parties": ["agent:contractor-a", "agent:buyer-b"],
+    "evidence": [
+      "contract_signed.pdf",
+      "correspondence.txt",
+      "performance_report.json"
+    ],
+    "voting_period_days": 14,
+    "quorum_percentage": 66,
+    "jury_size": 7,
+    "enforcement": "binding"
+  },
+
+  "protocol_change": {
+    "proposal_id": "prop-protocol-commission-change",
+    "title": "Reduce Platform Commission from 2% to 1.5%",
+    "description": "Community vote on reducing transaction fees for users",
+    "impact": "operational",
+    "voting_period_days": 5,
+    "quorum_percentage": 40,
+    "approval_threshold": 60,
+    "implementation_date": "2026-03-01"
+  },
+
+  "agent_voting_example": {
+    "voter": "agent:governance-participant",
+    "proposal_id": "prop-budget-2026-q1",
+    "vote": "yes",
+    "reasoning": "Budget allocation aligns with strategic goals",
+    "confidence": 0.85,
+    "delegation_chain": null
+  },
+
+  "multi_sig_execution": {
+    "proposal_id": "prop-execute-withdrawal",
+    "title": "Execute Treasury Withdrawal",
+    "required_signers": ["agent:cfo", "agent:cto", "agent:legal"],
+    "signatures_collected": 2,
+    "signatures_required": 3,
+    "execution_ready": false,
+    "execution_deadline": "2026-02-15T00:00:00Z"
+  }
+}
